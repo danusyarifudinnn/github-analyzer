@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+/* =========================
+   MATRIX THEME VARIABLES
+========================= */
+
+:root {
+
+  --color-bg: #000000;
+  --color-surface: #050505;
+  --color-surface-2: #0a0a0a;
+
+  --color-border: #003b0f;
+  --color-border-muted: #002508;
+
+  --color-text: #00ff9c;
+  --color-text-muted: #00a82d;
+
+  --color-primary: #00ff41;
+  --color-primary-hover: #39ff14;
+
+  --color-accent: #00ff9c;
+
+  --color-red: #ff4c4c;
+  --color-yellow: #ffd900;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+}
+
+/* =========================
+   BASE
+========================= */
+
+@layer base {
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+
+    background: var(--color-bg);
+    color: var(--color-text);
+
+    font-family: var(--font-mono);
+
+    min-height: 100vh;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+  }
+
+}
+
+/* =========================
+   MATRIX TEXT GLOW
+========================= */
+
+.text-glow {
+  text-shadow:
+    0 0 4px var(--color-primary),
+    0 0 8px var(--color-primary),
+    0 0 16px var(--color-primary);
+}
+
+/* =========================
+   MATRIX CARD
+========================= */
+
+.matrix-card {
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 10px;
+
+  padding: 16px;
+
+  transition: all 0.2s ease;
+
+}
+
+.matrix-card:hover {
+
+  border-color: var(--color-primary);
+
+  box-shadow:
+    0 0 10px rgba(0,255,65,0.3),
+    inset 0 0 8px rgba(0,255,65,0.2);
+
+}
+
+/* =========================
+   MATRIX BUTTON
+========================= */
+
+.matrix-btn {
+
+  background: transparent;
+
+  border: 1px solid var(--color-primary);
+
+  color: var(--color-primary);
+
+  padding: 8px 16px;
+
+  font-family: var(--font-mono);
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+
+}
+
+.matrix-btn:hover {
+
+  background: var(--color-primary);
+
+  color: black;
+
+  box-shadow: 0 0 12px var(--color-primary);
+
+}
+
+/* =========================
+   INPUT TERMINAL STYLE
+========================= */
+
+.matrix-input {
+
+  background: black;
+
+  border: 1px solid var(--color-border);
+
+  color: var(--color-primary);
+
+  padding: 10px 12px;
+
+  border-radius: 6px;
+
+  font-family: var(--font-mono);
+
+  outline: none;
+
+}
+
+.matrix-input:focus {
+
+  border-color: var(--color-primary);
+
+  box-shadow: 0 0 10px rgba(0,255,65,0.4);
+
+}
+
+/* =========================
+   TERMINAL HEADER
+========================= */
+
+.terminal-header {
+
+  font-size: 14px;
+
+  color: var(--color-text-muted);
+
+  font-family: var(--font-mono);
+
+}
+
+/* =========================
+   BADGE
+========================= */
+
+.badge {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 2px 8px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+
+  border: 1px solid var(--color-border);
+
+  color: var(--color-text-muted);
+
+}
+
+/* =========================
+   LANGUAGE DOT
+========================= */
+
+.lang-dot {
+
+  width: 10px;
+
+  height: 10px;
+
+  border-radius: 50%;
+
+}
+
+/* =========================
+   MATRIX SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+
+  width: 6px;
+
+}
+
+::-webkit-scrollbar-track {
+
+  background: black;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+  background: var(--color-primary);
+
+  border-radius: 4px;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+  background: var(--color-primary-hover);
+
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn {
+
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+@keyframes slideUp {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+@keyframes shimmer {
+
+  0% { background-position: -200% 0; }
+
+  100% { background-position: 200% 0; }
+
+}
+
+/* =========================
+   SKELETON LOADING
+========================= */
+
+.skeleton {
+
+  background: linear-gradient(
+    90deg,
+    #001a05 25%,
+    #003b0f 50%,
+    #001a05 75%
+  );
+
+  background-size: 200% 100%;
+
+  animation: shimmer 1.5s infinite;
+
+  border-radius: 6px;
+
+}
+
+/* =========================
+   STAGGER ANIMATION
+========================= */
+
+.stagger-children > * {
+
+  animation: slideUp 0.4s ease-out forwards;
+
+  opacity: 0;
+
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(9) { animation-delay: 0.45s; }
+.stagger-children > *:nth-child(10) { animation-delay: 0.5s; }
